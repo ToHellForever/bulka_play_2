@@ -28,7 +28,7 @@ admin.site.site_title = "Bulka Play 2 Admin"
 admin.site.index_title = "Панель управления"
 
 # Сложный путь для админ-панели
-ADMIN_URL = "s3cr3t_4dm1n_bulk4_pl4y2_p4th"
+ADMIN_URL = "panel-10f5b858975a0b1f"
 
 sitemaps = {
     "products": ProductSitemap,
