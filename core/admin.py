@@ -53,8 +53,23 @@ class OrderedGameKitItemInline(admin.TabularInline):
 # Основной класс для регистрации модели Product
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("name", "price", "is_active", "created_at", "is_new", "is_in_stock", "is_price_negotiable", "order")
-    list_editable = ("is_active", "is_new", "is_in_stock", "is_price_negotiable", "order")
+    list_display = (
+        "name",
+        "price",
+        "is_active",
+        "created_at",
+        "is_new",
+        "is_in_stock",
+        "is_price_negotiable",
+        "order",
+    )
+    list_editable = (
+        "is_active",
+        "is_new",
+        "is_in_stock",
+        "is_price_negotiable",
+        "order",
+    )
     list_filter = ("is_active", "created_at", "is_new", "is_in_stock")
     search_fields = ("name", "description")
     filter_horizontal = ("sizes", "player_counts", "game_types", "player_ages")
@@ -150,8 +165,15 @@ class ArendaAdmin(admin.ModelAdmin):
         "is_new",
         "is_in_stock",
     )
-    list_editable = ("is_active", "is_specific_game", "is_new", "is_in_stock","time")
-    list_filter = ("is_active", "is_specific_game", "created_at", "is_new", "is_in_stock", "time")
+    list_editable = ("is_active", "is_specific_game", "is_new", "is_in_stock", "time")
+    list_filter = (
+        "is_active",
+        "is_specific_game",
+        "created_at",
+        "is_new",
+        "is_in_stock",
+        "time",
+    )
     inlines = [RangeInline]
 
     fieldsets = (
@@ -239,7 +261,15 @@ class NewsAdmin(admin.ModelAdmin):
 
 @admin.register(AdditionalProducts)
 class AdditionalProductsAdmin(admin.ModelAdmin):
-    list_display = ("name", "price", "is_active", "created_at", "is_new", "is_in_stock", "order")
+    list_display = (
+        "name",
+        "price",
+        "is_active",
+        "created_at",
+        "is_new",
+        "is_in_stock",
+        "order",
+    )
     list_editable = ("is_active", "is_new", "is_in_stock", "order")
     list_filter = ("is_active", "created_at", "is_new", "is_in_stock")
     search_fields = ("name", "description")
@@ -314,6 +344,18 @@ class DiscountAdmin(admin.ModelAdmin):
                     "start_date",
                     "end_date",
                     "is_active",
+                ),
+            },
+        ),
+        (
+            "Баннер на главной",
+            {
+                "fields": (
+                    "show_banner",
+                    "banner_percent",
+                    "banner_title",
+                    "banner_note",
+                    "banner_deadline_text",
                 ),
             },
         ),

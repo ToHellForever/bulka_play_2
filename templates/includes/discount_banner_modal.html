@@ -1,0 +1,30 @@
+{% if banner_discount %}
+<div class="discount-offer-modal" id="discountOfferModal" aria-hidden="true"
+     data-auto-open="{% if request.path == '/' %}true{% else %}false{% endif %}">
+    <div class="discount-offer-backdrop" data-discount-modal-close></div>
+    <section class="discount-offer-dialog" role="dialog" aria-modal="true" aria-label="Новогодняя скидка" tabindex="-1">
+        <button class="discount-offer-close" type="button" aria-label="Закрыть скидку" data-discount-modal-close>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+        </button>
+        {% include 'includes/include_discount_banner.html' with banner_id="discountBannerModal" %}
+    </section>
+</div>
+
+<button class="discount-offer-reopen" id="discountOfferReopen" type="button"
+        aria-label="Открыть скидку {{ banner_percent }} процентов" aria-expanded="false">
+    <svg class="discount-offer-snowflake" viewBox="0 0 100 100" aria-hidden="true">
+        <g id="discountSnowflakeArm">
+            <path d="M50 46V8M50 18 42 10M50 18 58 10M50 27 40 18M50 27 60 18M50 36 43 30M50 36 57 30" />
+        </g>
+        <use href="#discountSnowflakeArm" transform="rotate(60 50 50)" />
+        <use href="#discountSnowflakeArm" transform="rotate(120 50 50)" />
+        <use href="#discountSnowflakeArm" transform="rotate(180 50 50)" />
+        <use href="#discountSnowflakeArm" transform="rotate(240 50 50)" />
+        <use href="#discountSnowflakeArm" transform="rotate(300 50 50)" />
+        <circle cx="50" cy="50" r="2" />
+    </svg>
+    <span class="discount-offer-reopen-percent">-{{ banner_percent }}%</span>
+</button>
+{% endif %}

@@ -21,7 +21,6 @@ from .models import (
     PlayerAge,
     GameType,
     AdditionalProducts,
-    Discount,
 )
 
 logger = logging.getLogger(__name__)
@@ -42,17 +41,6 @@ class LandingView(TemplateView):
         context["additional_products"] = AdditionalProducts.objects.filter(
             is_active=True
         ).order_by("-created_at")
-
-        # Get the active discount
-        from datetime import datetime
-        active_discount = Discount.objects.filter(
-            is_active=True,
-            start_date__lte=datetime.now().date(),
-            end_date__gte=datetime.now().date()
-        ).first()
-
-        # Add the active discount to the context
-        context["active_discount"] = active_discount
 
         return context
 
@@ -97,11 +85,12 @@ class GameCatalogView(TemplateView):
         search_query = self.request.GET.get("search", "")
         if search_query:
             from django.db.models import Q
+
             products = products.filter(
-                Q(name__icontains=search_query) |
-                Q(name__icontains=search_query.capitalize()) |
-                Q(name__icontains=search_query.upper()) |
-                Q(name__icontains=search_query.lower())
+                Q(name__icontains=search_query)
+                | Q(name__icontains=search_query.capitalize())
+                | Q(name__icontains=search_query.upper())
+                | Q(name__icontains=search_query.lower())
             )
 
         # Обработка фильтров
@@ -109,9 +98,7 @@ class GameCatalogView(TemplateView):
             products = products.filter(sizes__name=self.request.GET["size"])
 
         if "players" in self.request.GET and self.request.GET["players"]:
-            products = products.filter(
-                player_counts__count=self.request.GET["players"]
-            )
+            products = products.filter(player_counts__count=self.request.GET["players"])
 
         if "age" in self.request.GET and self.request.GET["age"]:
             products = products.filter(player_ages__age=self.request.GET["age"])
@@ -152,20 +139,29 @@ class ProductDetailView(TemplateView):
         context["product"] = current_product
 
         # Оставляем существующий список продуктов без изменений
-        context["products"] = Product.objects.filter(is_active=True).order_by("-created_at")
+        context["products"] = Product.objects.filter(is_active=True).order_by(
+            "-created_at"
+        )
 
         # Добавляем новый список продуктов для блока "СМОТРИТЕ ТАКЖЕ", исключая текущий продукт
-        context["similar_products"] = Product.objects.filter(is_active=True).exclude(pk=current_product.pk).order_by("-created_at")
+        context["similar_products"] = (
+            Product.objects.filter(is_active=True)
+            .exclude(pk=current_product.pk)
+            .order_by("-created_at")
+        )
 
         context["additional_images"] = current_product.additional_images.all()
 
         # Добавьте передачу данных аренды
-        context["arenda"] = Arenda.objects.filter(is_active=True).order_by("-created_at")
+        context["arenda"] = Arenda.objects.filter(is_active=True).order_by(
+            "-created_at"
+        )
         additional_products = list(
             AdditionalProducts.objects.filter(is_active=True).order_by("-created_at")
         )
         context["additional_products"] = additional_products
         return context
+
 
 class AdditionalProductsView(TemplateView):
     template_name = "additional_products.html"
@@ -177,16 +173,22 @@ class AdditionalProductsView(TemplateView):
         ).order_by("-created_at")
         return context
 
+
 class AdditionalProductDetailView(TemplateView):
     template_name = "additional_product_detail.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["products"] = Product.objects.filter(is_active=True).order_by("-created_at")
-        current_additional_product = AdditionalProducts.objects.get(pk=self.kwargs.get("pk"))
+        context["products"] = Product.objects.filter(is_active=True).order_by(
+            "-created_at"
+        )
+        current_additional_product = AdditionalProducts.objects.get(
+            pk=self.kwargs.get("pk")
+        )
         context["additional_product"] = current_additional_product
-        context["additional_images"] = current_additional_product.additional_images.all()
-
+        context["additional_images"] = (
+            current_additional_product.additional_images.all()
+        )
 
         context["arenda"] = Arenda.objects.filter(is_active=True).order_by(
             "-created_at"
@@ -196,11 +198,14 @@ class AdditionalProductDetailView(TemplateView):
         )
         context["additional_products"] = additional_products
         # Список дополнительных продуктов, исключая текущий
-        context["similar_additional_products"] = AdditionalProducts.objects.filter(
-            is_active=True
-        ).exclude(pk=current_additional_product.pk).order_by("-created_at")
+        context["similar_additional_products"] = (
+            AdditionalProducts.objects.filter(is_active=True)
+            .exclude(pk=current_additional_product.pk)
+            .order_by("-created_at")
+        )
         return context
-    
+
+
 class RentalCatalogView(TemplateView):
     template_name = "rental_catalog.html"
 
@@ -218,10 +223,13 @@ class RentalCatalogView(TemplateView):
         context["news"] = News.objects.filter(is_active=True).order_by("-created_at")
 
         # Получаем максимальное значение max_players из всех записей PlayerRange
-        max_players = PlayerRange.objects.aggregate(Max('max_players'))['max_players__max']
+        max_players = PlayerRange.objects.aggregate(Max("max_players"))[
+            "max_players__max"
+        ]
         context["max_players"] = max_players if max_players is not None else 25
 
         return context
+
 
 class TwoGamesOnOneBoardView(TemplateView):
     template_name = "two_games_on_one_board.html"
@@ -235,26 +243,32 @@ class TwoGamesOnOneBoardView(TemplateView):
             "-created_at"
         )
         context["additional_products"] = AdditionalProducts.objects.filter(
-            is_active=True).order_by(
-            "-created_at"
-        )
+            is_active=True
+        ).order_by("-created_at")
         return context
+
+
 def calculate_games(request):
-    guests = int(request.GET.get('guests'))
+    guests = int(request.GET.get("guests"))
     try:
-        player_range = PlayerRange.objects.filter(min_players__lte=guests, max_players__gte=guests).first()
-        
+        player_range = PlayerRange.objects.filter(
+            min_players__lte=guests, max_players__gte=guests
+        ).first()
+
         if player_range is not None:
-            data = {'min': player_range.min_game_count, 'max': player_range.max_game_count}
+            data = {
+                "min": player_range.min_game_count,
+                "max": player_range.max_game_count,
+            }
         else:
-            data = {'min': None, 'max': None}
-            
+            data = {"min": None, "max": None}
+
         return JsonResponse(data)
-    
+
     except Exception as e:
         print(f"Ошибка: {e}")
-        return JsonResponse({'error': str(e)}, status=500)
-    
+        return JsonResponse({"error": str(e)}, status=500)
+
 
 @method_decorator(csrf_exempt, name="dispatch")
 class ProcessOrderView(View):
@@ -262,7 +276,7 @@ class ProcessOrderView(View):
         try:
             data = request.POST
             ip_address = self.get_client_ip(request)
-            
+
             # ЛОГИРОВАНИЕ: что пришло от пользователя
             print("=" * 60)
             print(f"=== ПРОИСХОДИТ ЗАПРОС НА СОЗДАНИЕ ЗАКАЗА ===")
@@ -271,8 +285,12 @@ class ProcessOrderView(View):
             print(f"phone: {data.get('phone')}")
             print(f"order_type: {data.get('order_type')}")
             print(f"comment: {data.get('comment')}")
-            print(f"delivery_address (RAW): '{data.get('delivery_address')}' repr={repr(data.get('delivery_address'))}")
-            print(f"rent_address (RAW): '{data.get('rent_address')}' repr={repr(data.get('rent_address'))}")
+            print(
+                f"delivery_address (RAW): '{data.get('delivery_address')}' repr={repr(data.get('delivery_address'))}"
+            )
+            print(
+                f"rent_address (RAW): '{data.get('rent_address')}' repr={repr(data.get('rent_address'))}"
+            )
             print(f"double_game_count: {data.get('double_game_count', 1)}")
             print("=" * 60)
 
@@ -308,7 +326,7 @@ class ProcessOrderView(View):
                 delivery_address = data.get("delivery_address")
             elif data.get("order_type") == "rent":
                 delivery_address = data.get("rent_address")
-            
+
             # Создание заказа и установка M2M-связей в одной транзакции,
             # чтобы email-уведомление (через transaction.on_commit) ушло
             # только после того, как все товары сохранены
@@ -384,21 +402,30 @@ class ProcessOrderView(View):
             )
 
     def get_client_ip(self, request):
-        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+        x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
         if x_forwarded_for:
-            ip = x_forwarded_for.split(',')[0]
+            ip = x_forwarded_for.split(",")[0]
         else:
-            ip = request.META.get('REMOTE_ADDR')
+            ip = request.META.get("REMOTE_ADDR")
         return ip
 
     def is_spam_comment(self, comment):
         # Проверка на наличие ссылок
-        url_pattern = re.compile(r'http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+')
+        url_pattern = re.compile(
+            r"http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+]|[!*\(\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+"
+        )
         if url_pattern.search(comment):
             return True
 
         # Проверка на наличие спам-слов (можно расширить список)
-        spam_keywords = ['реклама', 'купить', 'дешево', 'скидка', 'бесплатно', 'заработок']
+        spam_keywords = [
+            "реклама",
+            "купить",
+            "дешево",
+            "скидка",
+            "бесплатно",
+            "заработок",
+        ]
         for keyword in spam_keywords:
             if keyword in comment.lower():
                 return True
@@ -407,15 +434,16 @@ class ProcessOrderView(View):
 
 
 class PrivacyPolicyView(TemplateView):
-    template_name = 'privacy_policy.html'
-    
+    template_name = "privacy_policy.html"
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         return context
 
+
 class OfferView(TemplateView):
-    template_name = 'public_offer.html'
-    
+    template_name = "public_offer.html"
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         return context

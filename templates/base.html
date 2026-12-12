@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="{% static 'css/pages/two_games_on_one_board.css' %}">
     <link rel="stylesheet" href="{% static 'css/pages/additional_detail.css' %}">
     <link rel="stylesheet" href="{% static 'css/pages/legal_pages.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pages/discount_banner.css' %}">
 <link rel="icon" href="/media/icon/favicon.ico" type="image/x-icon" />
 <link rel="shortcut icon" href="/media/icon/favicon.ico" type="image/x-icon" />
     <title>
@@ -48,6 +49,7 @@
     {% block content %}
     {% endblock content %}
     {% include 'includes/modal_order.html' %}
+    {% include 'includes/discount_banner_modal.html' %}
 
     {% block footer %}
         {% include 'includes/include_footer.html' %}
@@ -60,6 +62,7 @@
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
         <script src="{% static 'js/main.js' %}"></script>
         <script src="{% static 'js/swiper_init.js' %}"></script>
+        <script src="{% static 'js/discount_banner_modal.js' %}"></script>
     {% endblock scripts %}
 </body>
 </html>

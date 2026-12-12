@@ -1,0 +1,83 @@
+{% load static %}
+{% load custom_filters %}
+{% if banner_discount %}
+<section class="discount-banner" id="{{ banner_id|default:'discountBanner' }}">
+    <div class="discount-banner-snow" aria-hidden="true"></div>
+
+    <div class="discount-banner-inner">
+        <!-- Левая часть: процент и текст акции -->
+        <div class="discount-banner-left">
+            <div class="discount-banner-percent">
+                <span class="discount-banner-minus">&minus;</span><span class="discount-banner-number">{{ banner_percent }}</span><span class="discount-banner-sign">%</span>
+            </div>
+            <h2 class="discount-banner-title">
+                {{ banner_discount.banner_title|default:banner_discount.name }}
+            </h2>
+            {% if banner_discount.banner_note %}
+            <p class="discount-banner-note">{{ banner_discount.banner_note }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Правая часть: новогодний шар на нитке -->
+        <a href="{% url 'game_catalog' %}" class="discount-banner-ball" aria-label="Перейти в каталог игр со скидкой">
+            <div class="discount-ball-swing">
+                <span class="discount-ball-string" aria-hidden="true"></span>
+                <div class="discount-ball">
+                    <span class="discount-ball-cap" aria-hidden="true"></span>
+                    <span class="discount-ball-shine" aria-hidden="true"></span>
+                    <span class="discount-ball-rim" aria-hidden="true"></span>
+
+                    <svg class="discount-ball-dice" viewBox="0 0 120 120" aria-hidden="true">
+                        <!-- Грани кубика -->
+                        <path class="dice-face face-top" d="M60 12 L101 36 L60 60 L19 36 Z" />
+                        <path class="dice-face face-left" d="M19 36 L19 84 L60 108 L60 60 Z" />
+                        <path class="dice-face face-right" d="M101 36 L101 84 L60 108 L60 60 Z" />
+
+                        <!-- Верхняя грань: 6, двумя диагональными рядами -->
+                        <circle class="pip" cx="62.1" cy="21.8" r="3.4" />
+                        <circle class="pip" cx="52.4" cy="27.8" r="3.4" />
+                        <circle class="pip" cx="42.6" cy="33.8" r="3.4" />
+                        <circle class="pip" cx="78.5" cy="31.4" r="3.4" />
+                        <circle class="pip" cx="68.2" cy="37.4" r="3.4" />
+                        <circle class="pip" cx="58" cy="43.4" r="3.4" />
+
+                        <!-- Левая грань: 1 -->
+                        <ellipse class="pip" cx="39.5" cy="72" rx="4.6" ry="5.6"
+                                 transform="rotate(-30 39.5 72)" />
+
+                        <!-- Правая грань: 3 (по диагонали, сплюснуты под наклон грани) -->
+                        <ellipse class="pip" cx="87" cy="59" rx="3.4" ry="4.2"
+                                 transform="rotate(30 87 59)" />
+                        <ellipse class="pip" cx="80.5" cy="72" rx="3.4" ry="4.2"
+                                 transform="rotate(30 80.5 72)" />
+                        <ellipse class="pip" cx="74" cy="85" rx="3.4" ry="4.2"
+                                 transform="rotate(30 74 85)" />
+                    </svg>
+
+                    <span class="discount-ball-brand">BUL.K.A-PLAY</span>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Нижняя панель: условия, таймер и кнопка -->
+    <div class="discount-banner-bottom">
+        <p class="discount-banner-condition">
+            На все игры до {{ banner_discount.end_date|date:"d.m.Y" }}{% if banner_discount.description %} &middot; {{ banner_discount.description|striptags|truncatechars:80 }}{% endif %}
+        </p>
+
+        <div class="discount-banner-timer" data-deadline="{{ banner_deadline }}">
+            <span class="discount-timer-label">{{ banner_discount.banner_deadline_text|default:"До конца акции" }}</span>
+            <span class="discount-timer-cells">
+                <span class="discount-timer-cell"><b data-unit="days">00</b><i>дней</i></span>
+                <span class="discount-timer-cell"><b data-unit="hours">00</b><i>часов</i></span>
+                <span class="discount-timer-cell"><b data-unit="minutes">00</b><i>минут</i></span>
+            </span>
+        </div>
+
+        <a href="{% url 'game_catalog' %}" class="discount-banner-button">
+            Выбрать игру со скидкой
+        </a>
+    </div>
+</section>
+{% endif %}

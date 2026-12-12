@@ -66,6 +66,11 @@
     </div>
 </div>
 
+<!-- Блок со скидкой -->
+<div class="container">
+  {% include 'includes/include_discount_banner.html' with banner_id="discountBannerInline" %}
+</div>
+
 <div class="container mt-5">
   <div class="row mt-5">
     <div class="col-3">
@@ -200,14 +205,4 @@
   </div>
 </div>
 
-<!-- Модальное окно уведомления о скидках -->
-<div id="discountModal" class="discount-modal">
-  <div class="discount-modal-content">
-    <span class="discount-close" onclick="closeDiscountModal()">&times;</span>
-    <div class="success-icon"><img src="/media/icon/discaunt.png" alt=""></div>
-    <h2 class="success-title">{{ active_discount.name }}</h2>
-    <div class="success-message">{{ active_discount.description|safe|linebreaks }}</div>
-    <button class="success-ok-button" onclick="closeDiscountModal()">ХОРОШО</button>
-  </div>
-</div>
 {% endblock content%}

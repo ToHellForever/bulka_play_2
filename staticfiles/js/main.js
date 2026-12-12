@@ -771,45 +771,45 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 
-// Функция для проверки наличия скидок на странице
-function checkForDiscounts() {
-  const discountedElements = document.querySelectorAll('.landing-discounted-price, .arend-discounted-price');
-  return discountedElements.length > 0;
-}
-
-// Функция для показа модального окна скидок
-function showDiscountModal() {
-  const discountModal = document.getElementById('discountModal');
-  if (discountModal) {
-    discountModal.style.display = 'block';
-  }
-}
-
-// Функция для закрытия модального окна скидок
-function closeDiscountModal() {
-  const discountModal = document.getElementById('discountModal');
-  if (discountModal) {
-    discountModal.style.display = 'none';
-    // Сохраняем в sessionStorage, что окно было закрыто
-    sessionStorage.setItem('discountModalClosed', 'true');
-  }
-}
-
-// Проверка скидок при загрузке страницы
+// Таймер обратного отсчёта в блоке со скидкой
 document.addEventListener('DOMContentLoaded', function() {
-  // Проверяем, было ли окно уже закрыто в текущей сессии
-  const isModalClosed = sessionStorage.getItem('discountModalClosed');
-  if (isModalClosed !== 'true') {
-    // Проверяем скидки сразу
-    if (checkForDiscounts()) {
-      showDiscountModal();
-    } else {
-      // Если скидки не найдены, проверяем снова через 1 секунду (для динамически загружаемых элементов)
-      setTimeout(function() {
-        if (checkForDiscounts()) {
-          showDiscountModal();
-        }
-      }, 1000);
+  const timers = document.querySelectorAll('.discount-banner-timer');
+  if (!timers.length) return;
+
+  timers.forEach(function(timer) {
+    const deadlineValue = timer.dataset.deadline;
+    if (!deadlineValue) return;
+
+    // Дата окончания акции — конец дня по локальному времени
+    const deadline = new Date(deadlineValue + 'T23:59:59');
+    if (isNaN(deadline.getTime())) return;
+
+    const daysEl = timer.querySelector('[data-unit="days"]');
+    const hoursEl = timer.querySelector('[data-unit="hours"]');
+    const minutesEl = timer.querySelector('[data-unit="minutes"]');
+    if (!daysEl || !hoursEl || !minutesEl) return;
+
+    const pad = (value) => String(value).padStart(2, '0');
+    let intervalId;
+
+    function updateTimer() {
+      const diff = deadline - new Date();
+
+      if (diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        clearInterval(intervalId);
+        return;
+      }
+
+      const totalMinutes = Math.floor(diff / 60000);
+      daysEl.textContent = pad(Math.floor(totalMinutes / 1440));
+      hoursEl.textContent = pad(Math.floor((totalMinutes % 1440) / 60));
+      minutesEl.textContent = pad(totalMinutes % 60);
     }
-  }
+
+    updateTimer();
+    intervalId = setInterval(updateTimer, 60000);
+  });
 });

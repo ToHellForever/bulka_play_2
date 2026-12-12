@@ -1,6 +1,7 @@
 from django.db import models
 from datetime import datetime
 
+
 class Size(models.Model):
     name = models.CharField(max_length=100, verbose_name="Размер")
 
@@ -99,12 +100,16 @@ class Product(models.Model):
     order = models.PositiveIntegerField(
         verbose_name="Порядок отображения",
         default=0,
-        help_text="Чем меньше число, тем выше позиция в каталоге"
+        help_text="Чем меньше число, тем выше позиция в каталоге",
     )
     is_new = models.BooleanField(default=False, verbose_name="Новинка")
     is_in_stock = models.BooleanField(default=True, verbose_name="В наличии")
-    price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Цена", blank=True, null=True)
-    is_price_negotiable = models.BooleanField(default=False, verbose_name="Цена по договорённости")
+    price = models.DecimalField(
+        max_digits=10, decimal_places=2, verbose_name="Цена", blank=True, null=True
+    )
+    is_price_negotiable = models.BooleanField(
+        default=False, verbose_name="Цена по договорённости"
+    )
     image = models.ImageField(upload_to="products/", verbose_name="Изображение")
     is_active = models.BooleanField(default=True, verbose_name="Отображать на сайте")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
@@ -232,6 +237,7 @@ class ProductImage(models.Model):
     def __str__(self):
         return f"Фото {self.product}"
 
+
 class PlayerRange(models.Model):
     """
     Диапазоны количества игроков и соответствующее количество игр.
@@ -274,10 +280,7 @@ class Arenda(models.Model):
     time = models.CharField(verbose_name="Время в часах", default=2, max_length=100)
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Цена")
     image = models.ImageField(
-        upload_to="products/",
-        verbose_name="Изображение",
-        blank=True,
-        null=True
+        upload_to="products/", verbose_name="Изображение", blank=True, null=True
     )
     card_style = models.PositiveSmallIntegerField(
         verbose_name="Стиль карточки", choices=CARD_STYLE_CHOICES, default=1
@@ -449,7 +452,7 @@ class AdditionalProducts(models.Model):
     order = models.PositiveIntegerField(
         verbose_name="Порядок отображения",
         default=0,
-        help_text="Чем меньше число, тем выше позиция в каталоге"
+        help_text="Чем меньше число, тем выше позиция в каталоге",
     )
     image = models.ImageField(upload_to="products/", verbose_name="Изображение")
     is_active = models.BooleanField(default=True, verbose_name="Отображать на сайте")
@@ -630,7 +633,9 @@ class Order(models.Model):
         default=1,
     )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
-    ip_address = models.GenericIPAddressField(verbose_name="IP-адрес", blank=True, null=True)
+    ip_address = models.GenericIPAddressField(
+        verbose_name="IP-адрес", blank=True, null=True
+    )
     is_spam = models.BooleanField(default=False, verbose_name="Это спам?")
 
     class Meta:
@@ -706,6 +711,37 @@ class Discount(models.Model):
     start_date = models.DateField(verbose_name="Дата начала действия")
     end_date = models.DateField(verbose_name="Дата окончания действия")
     is_active = models.BooleanField(default=True, verbose_name="Активна")
+    show_banner = models.BooleanField(
+        default=False,
+        verbose_name="Показывать баннер на главной",
+        help_text="Показывает блок скидки на главной странице и новогоднее окно при входе",
+    )
+    banner_percent = models.PositiveIntegerField(
+        default=0,
+        blank=True,
+        verbose_name="Баннер: крупный процент",
+        help_text="Число, которое показывается крупно на баннере. Если 0 — берётся значение скидки",
+    )
+    banner_title = models.CharField(
+        max_length=200,
+        blank=True,
+        default="",
+        verbose_name="Баннер: заголовок",
+        help_text="Например: «Новый год — с новой игрой»",
+    )
+    banner_note = models.CharField(
+        max_length=200,
+        blank=True,
+        default="",
+        verbose_name="Баннер: подпись под заголовком",
+        help_text="Например: «На все игры до 31.12.2026»",
+    )
+    banner_deadline_text = models.CharField(
+        max_length=100,
+        blank=True,
+        default="До конца акции",
+        verbose_name="Баннер: текст таймера",
+    )
     products = models.ManyToManyField(
         Product, blank=True, verbose_name="Товары", related_name="discounts"
     )

@@ -1,0 +1,852 @@
+/* Баннер скидки и новогоднее окно */
+.discount-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 33px;
+  padding: 3rem 3.5rem 2rem;
+  background: radial-gradient(
+    circle at 78% 35%,
+    rgba(248, 128, 5, 0.22) 0%,
+    rgba(26, 26, 26, 0.98) 45%,
+    rgba(10, 10, 10, 1) 100%
+  );
+  border: 1px solid rgba(248, 128, 5, 0.25);
+  margin-top: 2rem;
+}
+
+/* Падающий снег */
+.discount-banner-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-repeat: repeat;
+  background-image:
+    radial-gradient(
+      2px 2px at 20px 30px,
+      rgba(255, 255, 255, 0.85),
+      transparent
+    ),
+    radial-gradient(
+      2px 2px at 90px 80px,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    ),
+    radial-gradient(
+      3px 3px at 150px 140px,
+      rgba(255, 255, 255, 0.75),
+      transparent
+    ),
+    radial-gradient(
+      2px 2px at 220px 60px,
+      rgba(255, 255, 255, 0.5),
+      transparent
+    ),
+    radial-gradient(
+      2px 2px at 300px 170px,
+      rgba(255, 255, 255, 0.7),
+      transparent
+    ),
+    radial-gradient(
+      3px 3px at 360px 20px,
+      rgba(255, 255, 255, 0.55),
+      transparent
+    );
+  background-size: 400px 200px;
+  animation: discountSnowFall 12s linear infinite;
+  opacity: 0.9;
+}
+
+@keyframes discountSnowFall {
+  0% {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      0 200px,
+      0 400px,
+      0 600px,
+      0 800px,
+      0 1000px,
+      0 1200px;
+  }
+}
+
+.discount-banner-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.discount-banner-left {
+  max-width: 55%;
+}
+
+.discount-banner-percent {
+  display: flex;
+  align-items: flex-start;
+  color: rgba(248, 128, 5, 1);
+  font-family: "Unbounded", sans-serif;
+  line-height: 1;
+}
+
+.discount-banner-minus {
+  font-size: 4rem;
+  font-weight: 500;
+  margin-top: 1.6rem;
+  margin-right: 0.4rem;
+}
+
+.discount-banner-number {
+  font-size: 8rem;
+  font-weight: 700;
+}
+
+.discount-banner-sign {
+  font-size: 3.5rem;
+  font-weight: 500;
+  margin-top: 0.4rem;
+}
+
+.discount-banner-title {
+  margin-top: 1.2rem;
+  color: rgba(255, 255, 255, 1);
+  font-family: "Unbounded", sans-serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.discount-banner-note {
+  margin-top: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+
+/* Новогодний шар на нитке */
+.discount-banner-ball {
+  display: block;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.discount-ball-swing {
+  position: relative;
+  width: 20rem;
+  padding-top: 5.5rem;
+  transform-origin: center 3rem;
+  cursor: pointer;
+}
+
+/* Качание шара при наведении */
+.discount-banner-ball:hover .discount-ball-swing {
+  animation: discountBallSwing 2.8s ease-in-out infinite;
+}
+
+@keyframes discountBallSwing {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(4deg);
+  }
+  50% {
+    transform: rotate(-3.4deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Ниточка, на которой висит шар */
+.discount-ball-string {
+  position: absolute;
+  top: -3rem;
+  left: 50%;
+  width: 2px;
+  height: 7rem;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.68) 70%,
+    rgba(248, 128, 5, 0.9) 100%
+  );
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
+  z-index: 1;
+}
+
+/* Корпус шара: оранжевый глянец */
+.discount-ball {
+  position: relative;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 32% 24%,
+      rgba(255, 188, 74, 0.82) 0%,
+      rgba(255, 188, 74, 0) 24%
+    ),
+    radial-gradient(
+      circle at 68% 78%,
+      rgba(255, 153, 24, 1) 0%,
+      rgba(248, 128, 5, 1) 38%,
+      rgba(210, 78, 0, 1) 78%,
+      rgba(166, 55, 0, 1) 100%
+    );
+  box-shadow:
+    0 0 55px rgba(248, 128, 5, 0.32),
+    inset 0 -22px 45px rgba(0, 0, 0, 0.9),
+    inset 0 12px 30px rgba(255, 255, 255, 0.07),
+    inset 6px 0 20px rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.35s ease;
+}
+
+/* Мягкая тень-отражение под шаром */
+.discount-ball::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1.6rem;
+  width: 70%;
+  height: 1.6rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(248, 128, 5, 0.28) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.discount-banner-ball:hover .discount-ball {
+  box-shadow:
+    0 0 72px rgba(248, 128, 5, 0.5),
+    inset 0 -22px 45px rgba(0, 0, 0, 0.9),
+    inset 0 12px 30px rgba(255, 255, 255, 0.09),
+    inset 6px 0 20px rgba(255, 255, 255, 0.03);
+}
+
+/* Крышка-подвес */
+.discount-ball-cap {
+  position: absolute;
+  top: -1.05rem;
+  left: 50%;
+  width: 3.2rem;
+  height: 1.45rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(211, 108, 18, 0.46);
+  border-radius: 7px 7px 3px 3px;
+  background: linear-gradient(
+    180deg,
+    rgba(241, 145, 50, 1) 0%,
+    rgba(224, 124, 28, 1) 44%,
+    rgba(176, 79, 10, 1) 100%
+  );
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 201, 126, 0.42),
+    inset -1px -1px 2px rgba(112, 49, 5, 0.18),
+    0 2px 5px rgba(91, 43, 5, 0.36);
+  z-index: 3;
+}
+
+.discount-ball-cap::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 0.08rem);
+  width: 1.15rem;
+  height: 0.95rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(220, 132, 43, 0.5);
+  border-bottom: 0;
+  border-radius: 5px 5px 1px 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(174, 88, 16, 1) 0%,
+    rgba(238, 155, 67, 1) 48%,
+    rgba(159, 70, 8, 1) 100%
+  );
+  box-shadow: 0 1px 3px rgba(91, 43, 5, 0.28);
+}
+
+.discount-ball-cap::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.28rem;
+  width: 3.28rem;
+  height: 0.32rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(176, 82, 11, 0.42);
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(237, 151, 57, 1) 0%,
+    rgba(194, 99, 18, 1) 58%,
+    rgba(145, 63, 7, 1) 100%
+  );
+  box-shadow: 0 2px 4px rgba(91, 43, 5, 0.26);
+}
+
+/* Блик */
+.discount-ball-shine {
+  position: absolute;
+  top: 8%;
+  left: 12%;
+  width: 36%;
+  height: 42%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 40% 40%,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.1) 45%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  filter: blur(9px);
+  transform: rotate(-28deg);
+  pointer-events: none;
+}
+
+/* Оранжевый ободок-пояс */
+.discount-ball-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 128, 5, 0.35);
+  pointer-events: none;
+}
+
+/* Кубик-логотип */
+.discount-ball-dice {
+  width: 7.2rem;
+  height: 7.2rem;
+  margin-top: -0.6rem;
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+}
+
+/* Грани: каждая со своей заливкой — верх светлее, боковые темнее */
+.discount-ball-dice .dice-face {
+  stroke: rgba(0, 0, 0, 1);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.discount-ball-dice .face-top {
+  fill: rgba(0, 0, 0, 0.12);
+}
+
+.discount-ball-dice .face-left {
+  fill: rgba(0, 0, 0, 0.05);
+}
+
+.discount-ball-dice .face-right {
+  fill: rgba(0, 0, 0, 0.09);
+}
+
+.discount-ball-dice .pip {
+  fill: rgba(0, 0, 0, 1);
+  stroke: none;
+  filter: none;
+}
+
+/* Подпись */
+.discount-ball-brand {
+  margin-top: 1.1rem;
+  color: rgba(0, 0, 0, 1);
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Нижняя панель */
+.discount-banner-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.discount-banner-condition {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.discount-banner-timer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.discount-timer-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  text-align: end;
+}
+
+.discount-timer-cells {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.discount-timer-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.6rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.discount-timer-cell b {
+  color: rgba(255, 255, 255, 1);
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.discount-timer-cell i {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.7rem;
+  font-style: normal;
+}
+
+.discount-banner-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  border-radius: 20px;
+  background: rgba(248, 128, 5, 1);
+  color: rgba(33, 33, 33, 1);
+  font-family: "Unbounded", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.discount-banner-button:hover {
+  background: rgb(211, 111, 12);
+  color: rgba(33, 33, 33, 1);
+}
+
+/* Адаптивность */
+@media (max-width: 1400px) {
+  .discount-banner-number {
+    font-size: 6.5rem;
+  }
+  .discount-ball-swing,
+  .discount-ball {
+    width: 16rem;
+  }
+  .discount-ball {
+    height: 16rem;
+  }
+  .discount-ball-dice {
+    width: 5.4rem;
+    height: 5.4rem;
+  }
+  .discount-ball-brand {
+    font-size: 0.95rem;
+  }
+  .discount-banner-title {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .discount-banner {
+    padding: 1.8rem 1.2rem 1.5rem;
+  }
+  .discount-banner-inner {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 1rem;
+  }
+  .discount-banner-left {
+    max-width: 100%;
+  }
+  .discount-banner-percent {
+    justify-content: center;
+  }
+  .discount-banner-number {
+    font-size: 5rem;
+  }
+  .discount-banner-minus {
+    font-size: 2.6rem;
+    margin-top: 1rem;
+  }
+  .discount-banner-sign {
+    font-size: 2.2rem;
+  }
+  .discount-banner-title {
+    font-size: 1.3rem;
+  }
+  .discount-banner-note {
+    font-size: 0.9rem;
+  }
+  .discount-ball-swing,
+  .discount-ball {
+    width: 12rem;
+  }
+  .discount-ball {
+    height: 12rem;
+  }
+  .discount-ball-string {
+    top: -1.8rem;
+    height: 3.74rem;
+  }
+  .discount-ball-swing {
+    padding-top: 3.2rem;
+    transform-origin: center 1.8rem;
+    animation: discountBallSwing 4s ease-in-out infinite;
+  }
+  .discount-ball-cap {
+    width: 1.9rem;
+    height: 0.92rem;
+    top: -0.68rem;
+    border-radius: 5px 5px 2px 2px;
+  }
+  .discount-ball-cap::before {
+    width: 0.72rem;
+    height: 0.58rem;
+    border-width: 1px;
+  }
+  .discount-ball-cap::after {
+    bottom: -0.18rem;
+    width: 1.96rem;
+    height: 0.22rem;
+  }
+  .discount-ball-dice {
+    width: 4.2rem;
+    height: 4.2rem;
+  }
+  .discount-ball-brand {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+    margin-top: 0.6rem;
+  }
+  .discount-banner-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 1rem;
+  }
+  .discount-banner-condition {
+    font-size: 0.8rem;
+  }
+  .discount-banner-timer {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .discount-banner-button {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.9rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discount-ball-swing,
+  .discount-banner-ball:hover .discount-ball-swing {
+    animation: none;
+  }
+}
+
+.discount-offer-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  display: none;
+  place-items: center;
+  padding: 1rem;
+}
+
+.discount-offer-modal.is-open,
+.discount-offer-modal.is-minimizing {
+  display: grid;
+}
+
+.discount-offer-modal.is-minimizing {
+  pointer-events: none;
+}
+
+.discount-offer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.84);
+  opacity: 0;
+}
+
+.discount-offer-modal.is-open .discount-offer-backdrop {
+  animation: discountOfferBackdropIn 0.5s ease forwards;
+}
+
+.discount-offer-modal.is-minimizing .discount-offer-backdrop {
+  animation: discountOfferBackdropOut 0.85s ease forwards;
+}
+
+.discount-offer-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1280px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  border-radius: 2rem;
+  opacity: 0;
+  transform: translate(calc(50vw - 3.5rem), calc(50vh - 3.5rem)) scale(0.12)
+    rotate(-12deg);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(248, 128, 5, 0.7) rgba(20, 20, 20, 0.8);
+}
+
+.discount-offer-dialog:focus {
+  outline: none;
+}
+
+.discount-offer-modal.is-open .discount-offer-dialog {
+  animation: discountOfferEnter 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.discount-offer-modal.is-minimizing .discount-offer-dialog {
+  animation: discountOfferMinimize 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.discount-offer-dialog .discount-banner {
+  width: 100%;
+  margin: 0;
+}
+
+.discount-offer-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 5;
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.58);
+  color: rgba(255, 245, 232, 0.92);
+  cursor: pointer;
+}
+
+.discount-offer-close:hover {
+  background: rgba(248, 128, 5, 0.8);
+  color: rgba(25, 16, 8, 1);
+}
+
+.discount-offer-close:focus-visible {
+  outline: 2px solid rgba(248, 128, 5, 0.9);
+  outline-offset: 3px;
+}
+
+.discount-offer-close svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.discount-offer-reopen {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1990;
+  display: none;
+  width: 7rem;
+  height: 7rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(248, 128, 5, 0.72);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 31, 12, 0.96), rgba(15, 13, 11, 0.96));
+  color: rgba(248, 128, 5, 1);
+  box-shadow: 0 0 22px rgba(248, 128, 5, 0.32), inset 0 0 12px rgba(248, 128, 5, 0.12);
+  cursor: pointer;
+}
+
+.discount-offer-reopen.is-visible {
+  display: grid;
+  animation: discountSnowflakeReveal 0.5s ease-out both;
+}
+
+.discount-offer-reopen:focus {
+  outline: none;
+}
+
+.discount-offer-reopen:focus-visible {
+  outline: 2px solid rgba(248, 128, 5, 0.9);
+  outline-offset: 3px;
+}
+
+.discount-offer-snowflake {
+  position: absolute;
+  inset: 0.15rem;
+  width: calc(100% - 0.3rem);
+  height: calc(100% - 0.3rem);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px rgba(248, 128, 5, 0.38));
+}
+
+.discount-offer-reopen.is-visible .discount-offer-snowflake {
+  animation: discountSnowflakeSpin 18s linear infinite;
+}
+
+.discount-offer-reopen-percent {
+  position: relative;
+  z-index: 1;
+  padding: 5px;
+  border-radius: 50%;
+  background: rgba(248, 128, 5, 0.96);
+  color: rgba(25, 16, 8, 1);
+  font-family: "Unbounded", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@keyframes discountOfferBackdropIn {
+  to { opacity: 1; }
+}
+
+@keyframes discountOfferBackdropOut {
+  to { opacity: 0; }
+}
+
+@keyframes discountOfferEnter {
+  0% {
+    opacity: 0;
+    transform: translate(calc(50vw - 3.5rem), calc(50vh - 3.5rem)) scale(0.12)
+      rotate(-12deg);
+    border-radius: 50%;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0);
+    border-radius: 1.5rem;
+  }
+}
+
+@keyframes discountOfferMinimize {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0);
+    border-radius: 1.5rem;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(50vw - 3.5rem), calc(50vh - 3.5rem)) scale(0.12)
+      rotate(12deg);
+    border-radius: 50%;
+  }
+}
+
+@keyframes discountSnowflakeReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.82) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes discountSnowflakeSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 992px) {
+  .discount-offer-modal {
+    padding: 0.6rem;
+  }
+
+  .discount-offer-dialog {
+    max-height: calc(100vh - 1.2rem);
+    border-radius: 1.25rem;
+  }
+
+  .discount-offer-close {
+    top: 0.55rem;
+    right: 0.55rem;
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+
+  .discount-offer-reopen {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discount-offer-reopen.is-visible .discount-offer-snowflake {
+    animation: none;
+  }
+
+  .discount-offer-modal.is-open .discount-offer-dialog {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .discount-offer-modal.is-minimizing .discount-offer-dialog,
+  .discount-offer-modal.is-open .discount-offer-backdrop,
+  .discount-offer-modal.is-minimizing .discount-offer-backdrop,
+  .discount-offer-reopen.is-visible {
+    animation: none;
+  }
+}
